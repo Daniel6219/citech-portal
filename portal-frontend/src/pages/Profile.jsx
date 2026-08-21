@@ -1,6 +1,27 @@
+import { useEffect, useState } from "react"
+import { useNavigate } from "react-router-dom"
 import Sidebar from "../components/Sidebar"
+import { getProfile, getToken } from "../utils/api"
 
 function Profile() {
+  const navigate = useNavigate()
+  const [profile, setProfile] = useState({
+    name: "Daniel Adesola",
+    email: "student@citech.com",
+    program: "Full Stack Development",
+  })
+
+  useEffect(() => {
+    if (!getToken()) {
+      navigate("/")
+      return
+    }
+
+    getProfile()
+      .then((data) => setProfile(data))
+      .catch(() => {})
+  }, [navigate])
+
   return (
     <div style={{ display: "flex", height: "100vh" }}>
       <Sidebar />
@@ -21,9 +42,9 @@ function Profile() {
             maxWidth: "500px",
           }}
         >
-          <h3>Name: Daniel Adesola</h3>
-          <p>Email: student@citech.com</p>
-          <p>Course: Full Stack Development</p>
+          <h3>Name: {profile.name}</h3>
+          <p>Email: {profile.email}</p>
+          <p>Course: {profile.program}</p>
         </div>
       </div>
     </div>

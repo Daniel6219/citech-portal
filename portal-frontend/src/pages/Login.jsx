@@ -1,7 +1,28 @@
+import { useState } from "react"
 import { useNavigate } from "react-router-dom"
+import { login, setToken } from "../utils/api"
 
 function Login() {
   const navigate = useNavigate()
+  const [email, setEmail] = useState("")
+  const [password, setPassword] = useState("")
+  const [error, setError] = useState("")
+  const [loading, setLoading] = useState(false)
+
+  const handleLogin = async () => {
+    setError("")
+    setLoading(true)
+
+    try {
+      const data = await login(email, password)
+      setToken(data.token)
+      navigate("/dashboard")
+    } catch (err) {
+      setError(err.message || "Login failed")
+    } finally {
+      setLoading(false)
+    }
+  }
 
   return (
     <div
@@ -34,6 +55,8 @@ function Login() {
         <input
           type="email"
           placeholder="Email Address"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
           style={{
             width: "100%",
             padding: "15px",
@@ -46,6 +69,8 @@ function Login() {
         <input
           type="password"
           placeholder="Password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
           style={{
             width: "100%",
             padding: "15px",
@@ -55,8 +80,15 @@ function Login() {
           }}
         />
 
+        {error && (
+          <p style={{ color: "#dc2626", marginBottom: "16px", fontSize: "14px" }}>
+            {error}
+          </p>
+        )}
+
         <button
-          onClick={() => navigate("/dashboard")}
+          onClick={handleLogin}
+          disabled={loading}
           style={{
             width: "100%",
             padding: "15px",
@@ -64,11 +96,12 @@ function Login() {
             color: "#fff",
             border: "none",
             borderRadius: "8px",
-            cursor: "pointer",
+            cursor: loading ? "not-allowed" : "pointer",
             fontSize: "16px",
+            opacity: loading ? 0.7 : 1,
           }}
         >
-          Login
+          {loading ? "Logging in..." : "Login"}
         </button>
       </div>
     </div>

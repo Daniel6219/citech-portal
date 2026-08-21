@@ -1,6 +1,28 @@
+import { useEffect, useState } from "react"
+import { useNavigate } from "react-router-dom"
 import Sidebar from "../components/Sidebar"
+import { getCourses, getToken } from "../utils/api"
 
 function Courses() {
+  const navigate = useNavigate()
+  const [courses, setCourses] = useState([
+    { id: 1, name: "Frontend Development", progress: 70 },
+    { id: 2, name: "Backend Development", progress: 40 },
+  ])
+
+  useEffect(() => {
+    if (!getToken()) {
+      navigate("/")
+      return
+    }
+
+    getCourses()
+      .then((data) => {
+        if (data.length) setCourses(data)
+      })
+      .catch(() => {})
+  }, [navigate])
+
   return (
     <div style={{ display: "flex", height: "100vh" }}>
       <Sidebar />
@@ -22,15 +44,12 @@ function Courses() {
             gap: "20px",
           }}
         >
-          <div className="card">
-            <h3>Frontend Development</h3>
-            <p>Progress: 70%</p>
-          </div>
-
-          <div className="card">
-            <h3>Backend Development</h3>
-            <p>Progress: 40%</p>
-          </div>
+          {courses.map((course) => (
+            <div key={course.id} className="card">
+              <h3>{course.name}</h3>
+              <p>Progress: {course.progress}%</p>
+            </div>
+          ))}
         </div>
       </div>
     </div>
