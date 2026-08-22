@@ -22,7 +22,7 @@ const seedDatabase = async () => {
   console.log("Connected to MongoDB for seeding...")
 
   await Promise.all([
-    User.deleteMany({ email: "student@citech.com" }),
+    User.deleteMany({}),
     Course.deleteMany({}),
     Assignment.deleteMany({}),
     Attendance.deleteMany({}),
@@ -31,13 +31,31 @@ const seedDatabase = async () => {
   const hashedPassword = await bcrypt.hash("password123", 10)
   const today = new Date().getDay()
 
+  const admin = await User.create({
+    email: "admin@citech.com",
+    password: hashedPassword,
+    name: "Portal Administrator",
+    role: "admin",
+    avatar: "AD",
+  })
+
+  const lecturer = await User.create({
+    email: "lecturer@citech.com",
+    password: hashedPassword,
+    name: "Prof. A. Musa",
+    role: "lecturer",
+    program: "Computer Science",
+    avatar: "AM",
+  })
+
   const user = await User.create({
     email: "student@citech.com",
     password: hashedPassword,
     name: "Daniel Adesola",
+    role: "student",
     program: "Full Stack Development",
     studentId: "CT-2024-0847",
-    semester: "Semester 2 · 2025/2026",
+    semester: "First Semester",
     avatar: "DA",
     notifications: [
       {
@@ -70,44 +88,100 @@ const seedDatabase = async () => {
   const courses = await Course.insertMany([
     {
       user: user._id,
+      code: "CIT 101",
+      title: "Frontend Development",
       name: "Frontend Development",
-      shortName: "Frontend Dev",
-      instructor: "Dr. Sarah Okonkwo",
+      shortName: "CIT 101",
+      description: "HTML, CSS, JavaScript and modern frontend frameworks.",
+      creditUnits: 3,
+      semester: "First",
+      academicSession: "2024/2025",
+      lecturer: { user: lecturer._id, name: lecturer.name, email: lecturer.email },
+      instructor: lecturer.name,
+      venue: "Lab 3A",
+      enrollmentStatus: "Open",
+      schedule: [{ day: "Monday", startTime: "09:00", endTime: "11:00" }],
+      enrolledStudents: [
+        { user: user._id, id: String(user._id), name: user.name, email: user.email },
+      ],
       progress: 78,
       color: "#6366f1",
-      schedule: { time: "09:00 AM", room: "Lab 3A", type: "lecture", dayOfWeek: today },
     },
     {
       user: user._id,
+      code: "CIT 102",
+      title: "Backend Development",
       name: "Backend Development",
-      shortName: "Backend Dev",
-      instructor: "Prof. James Adeyemi",
+      shortName: "CIT 102",
+      description: "Node.js, Express and REST APIs.",
+      creditUnits: 3,
+      semester: "First",
+      academicSession: "2024/2026",
+      lecturer: { user: lecturer._id, name: lecturer.name, email: lecturer.email },
+      instructor: lecturer.name,
+      venue: "Room 204",
+      enrollmentStatus: "Open",
+      schedule: [{ day: "Tuesday", startTime: "11:30", endTime: "13:30" }],
+      enrolledStudents: [
+        { user: user._id, id: String(user._id), name: user.name, email: user.email },
+      ],
       progress: 65,
       color: "#0ea5e9",
-      schedule: { time: "11:30 AM", room: "Room 204", type: "lab", dayOfWeek: today },
     },
     {
       user: user._id,
+      code: "CIT 103",
+      title: "Database Systems",
       name: "Database Systems",
-      shortName: "Database",
-      instructor: "Ms. Chioma Eze",
+      shortName: "CIT 103",
+      description: "SQL, MongoDB and data modelling.",
+      creditUnits: 4,
+      semester: "Second",
+      academicSession: "2024/2026",
+      lecturer: { user: lecturer._id, name: lecturer.name, email: lecturer.email },
+      instructor: lecturer.name,
+      venue: "Online · Zoom",
+      enrollmentStatus: "Open",
+      schedule: [{ day: "Wednesday", startTime: "14:00", endTime: "16:00" }],
+      enrolledStudents: [
+        { user: user._id, id: String(user._id), name: user.name, email: user.email },
+      ],
       progress: 82,
       color: "#10b981",
-      schedule: { time: "02:00 PM", room: "Online · Zoom", type: "seminar", dayOfWeek: today },
     },
     {
       user: user._id,
+      code: "CIT 104",
+      title: "Design Fundamentals",
       name: "Design Fundamentals",
-      shortName: "Design",
-      instructor: "Mr. Tunde Bakare",
+      shortName: "CIT 104",
+      description: "UI/UX principles and prototyping.",
+      creditUnits: 2,
+      semester: "Second",
+      academicSession: "2024/2026",
+      lecturer: { user: lecturer._id, name: lecturer.name, email: lecturer.email },
+      venue: "Design Studio",
+      enrollmentStatus: "Closed",
+      enrolledStudents: [],
       progress: 54,
       color: "#f59e0b",
     },
     {
       user: user._id,
+      code: "CIT 105",
+      title: "DevOps Essentials",
       name: "DevOps Essentials",
-      shortName: "DevOps",
-      instructor: "Eng. Ada Nwosu",
+      shortName: "CIT 105",
+      description: "CI/CD, containers and cloud deployment.",
+      creditUnits: 3,
+      semester: "First",
+      academicSession: "2024/2026",
+      lecturer: { user: lecturer._id, name: lecturer.name, email: lecturer.email },
+      venue: "Computer Lab 2",
+      enrollmentStatus: "Open",
+      enrolledStudents: [
+        { user: user._id, id: String(user._id), name: user.name, email: user.email },
+      ],
       progress: 41,
       color: "#ec4899",
     },
@@ -166,8 +240,9 @@ const seedDatabase = async () => {
 
   console.log("Database seeded successfully.")
   console.log("Login credentials:")
-  console.log("  Email: student@citech.com")
-  console.log("  Password: password123")
+  console.log("  Admin: admin@citech.com / password123")
+  console.log("  Lecturer: lecturer@citech.com / password123")
+  console.log("  Student: student@citech.com / password123")
 
   await mongoose.disconnect()
 }

@@ -1,72 +1,57 @@
-import { Link } from "react-router-dom"
+import { Link, useNavigate, useLocation } from "react-router-dom"
+import { clearToken } from "../utils/api"
 
-function Sidebar() {
+const NAV_ITEMS = [
+  { to: "/dashboard", label: "Dashboard", icon: "▦" },
+  { to: "/courses", label: "Courses", icon: "🎓" },
+  { to: "/assignments", label: "Assignments", icon: "📝" },
+  { to: "/attendance", label: "Attendance", icon: "📅" },
+  { to: "/profile", label: "Profile", icon: "👤" },
+]
+
+function Sidebar({ onNavigate }) {
+  const navigate = useNavigate()
+  const location = useLocation()
+  const current = location?.pathname || ""
+
+  const handleLogout = () => {
+    clearToken()
+    if (onNavigate) onNavigate()
+    navigate("/")
+  }
+
   return (
-    <div
-      style={{
-        width: "250px",
-        backgroundColor: "#0f172a",
-        color: "#fff",
-        padding: "20px",
-        height: "100vh",
-      }}
-    >
-      <h2 style={{ marginBottom: "40px" }}>CITech Portal</h2>
+    <div className="sidebar">
+      <div className="sidebar__brand">
+        <span className="sidebar__logo">CT</span>
+        <div>
+          <h2 className="sidebar__title">CITech Portal</h2>
+          <p className="sidebar__sub">Crownland Institute</p>
+        </div>
+      </div>
 
-      <ul
-        style={{
-          listStyle: "none",
-          padding: 0,
-        }}
-      >
-        <li style={{ marginBottom: "20px" }}>
-          <Link
-            to="/dashboard"
-            style={{
-              color: "#fff",
-              textDecoration: "none",
-            }}
-          >
-            Dashboard
-          </Link>
-        </li>
+      <nav className="sidebar__nav">
+        {NAV_ITEMS.map((item) => {
+          const isActive = current.startsWith(item.to)
+          return (
+            <Link
+              key={item.to}
+              to={item.to}
+              onClick={() => onNavigate && onNavigate()}
+              className={`sidebar__link${isActive ? " sidebar__link--active" : ""}`}
+            >
+              <span className="sidebar__icon">{item.icon}</span>
+              <span>{item.label}</span>
+            </Link>
+          )
+        })}
+      </nav>
 
-        <li style={{ marginBottom: "20px" }}>
-          <Link
-            to="/courses"
-            style={{
-              color: "#fff",
-              textDecoration: "none",
-            }}
-          >
-            Courses
-          </Link>
-        </li>
-
-        <li style={{ marginBottom: "20px" }}>
-          <Link
-            to="/assignments"
-            style={{
-              color: "#fff",
-              textDecoration: "none",
-            }}
-          >
-            Assignments
-          </Link>
-        </li>
-
-        <li style={{ marginBottom: "20px" }}>
-          <Link
-            to="/profile"
-            style={{
-              color: "#fff",
-              textDecoration: "none",
-            }}
-          >
-            Profile
-          </Link>
-        </li>
-      </ul>
+      <div className="sidebar__footer">
+        <button type="button" onClick={handleLogout} className="sidebar__logout">
+          ⏻ Logout
+        </button>
+      </div>
     </div>
   )
 }

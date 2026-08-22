@@ -1,0 +1,25 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.11 [39m[90mC:/Users/Miva University/Desktop/citech-portal/portal-frontend[39m
+
+ [32m✓[39m src/test/CourseDetails.test.jsx [2m([22m[2m6 tests[22m[2m)[22m[33m 1382[2mms[22m[39m
+     [33m[2m✓[22m[39m shows edit and delete actions to administrators [33m 349[2mms[22m[39m
+[90mstderr[2m | src/test/Courses.test.jsx[2m > [22m[2mCourses page[2m > [22m[2mredirects to login when there is no token
+[22m[39mNo routes matched location "/" 
+
+ [32m✓[39m src/test/Courses.test.jsx [2m([22m[2m9 tests[22m[2m)[22m[33m 2534[2mms[22m[39m
+     [33m[2m✓[22m[39m shows a loading state while fetching [33m 323[2mms[22m[39m
+     [33m[2m✓[22m[39m shows the New Course action for administrators [33m 835[2mms[22m[39m
+     [33m[2m✓[22m[39m searches as the user types (debounced) and filters by semester [33m 511[2mms[22m[39m
+ [32m✓[39m src/test/CourseForm.test.jsx [2m([22m[2m5 tests[22m[2m)[22m[33m 2723[2mms[22m[39m
+     [33m[2m✓[22m[39m shows validation errors instead of submitting an invalid form [33m 1069[2mms[22m[39m
+     [33m[2m✓[22m[39m submits a valid form and calls createCourse [33m 663[2mms[22m[39m
+     [33m[2m✓[22m[39m prevents duplicate submissions while a request is in flight [33m 412[2mms[22m[39m
+     [33m[2m✓[22m[39m shows server errors returned from the API [33m 455[2mms[22m[39m
+ [32m✓[39m src/test/api.test.js [2m([22m[2m7 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32m✓[39m src/test/courseUtils.test.js [2m([22m[2m11 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m      Tests [22m [1m[32m38 passed[39m[22m[90m (38)[39m
+[2m   Start at [22m 15:00:41
+[2m   Duration [22m 19.55s[2m (transform 1.26s, setup 10.07s, import 2.30s, tests 6.68s, environment 27.49s)[22m
+

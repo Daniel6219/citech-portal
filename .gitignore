@@ -1,0 +1,15 @@
+# Environment files
+.env
+portal-frontend/.env
+portal-backend/.env
+
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+
+# Test outputs
+vitest-output.txt
+*.log
