@@ -1,20 +1,25 @@
 import bcrypt from "bcryptjs"
 import jwt from "jsonwebtoken"
 import User from "../models/User.js"
-import { demoMode, DEMO_TOKEN, DEMO_USER } from "../utils/demo.js"
+import { demoMode, DEMO_USERS, DEMO_TOKEN, setDemoUser, getDemoUser } from "../utils/demo.js"
 
 export const registerUser = async (req, res) => {
   console.log("REGISTER HIT")
   console.log(req.body)
   try {
     if (demoMode()) {
+      const user = getDemoUser()
       return res.status(201).json({
         message: "DEMO MODE active — registration is simulated",
-        user: { id: DEMO_USER.id, name: DEMO_USER.name, email: DEMO_USER.email },
+        user: { id: user.id, name: user.name, email: user.email, role: user.role },
       })
     }
 
     const { email, password, name, program, studentId, semester } = req.body
+
+    if (!email || !password) {
+      return res.status(400).json({ message: "Email and password are required" })
+    }
 
     const existingUser = await User.findOne({ email })
     if (existingUser) {
@@ -34,6 +39,7 @@ export const registerUser = async (req, res) => {
       email,
       password: hashedPassword,
       name: name || "",
+      role: "student",
       program: program || "",
       studentId: studentId || "",
       semester: semester || "",
@@ -46,6 +52,7 @@ export const registerUser = async (req, res) => {
         id: user._id,
         email: user.email,
         name: user.name,
+        role: user.role,
       },
     })
   } catch (error) {
@@ -61,19 +68,24 @@ export const loginUser = async (req, res) => {
 
     if (demoMode()) {
       console.log("LOGIN: DEMO MODE")
-      if (email === DEMO_USER.email && password === DEMO_USER.password) {
-        console.log("LOGIN: demo credentials valid -> issuing demo token")
-        return res.json({
-          token: DEMO_TOKEN,
-          user: {
-            id: DEMO_USER.id,
-            name: DEMO_USER.name,
-            email: DEMO_USER.email,
-          },
-        })
+      const demoUser = DEMO_USERS.find(
+        (user) => user.email === email && user.password === password
+      )
+      if (!demoUser) {
+        console.log("LOGIN: invalid demo credentials")
+        return res.status(401).json({ message: "Invalid credentials" })
       }
-      console.log("LOGIN: invalid demo credentials")
-      return res.status(401).json({ message: "Invalid credentials" })
+      setDemoUser(demoUser)
+      console.log(`LOGIN: demo user switched to ${demoUser.email} (${demoUser.role})`)
+      return res.json({
+        token: DEMO_TOKEN,
+        user: {
+          id: demoUser.id,
+          name: demoUser.name,
+          email: demoUser.email,
+          role: demoUser.role,
+        },
+      })
     }
 
     const user = await User.findOne({ email })
@@ -96,6 +108,7 @@ export const loginUser = async (req, res) => {
         id: user._id,
         email: user.email,
         name: user.name,
+        role: user.role || "student",
       },
     })
   } catch (error) {
@@ -109,14 +122,16 @@ export const getProfile = async (req, res) => {
   console.log("auth user:", req.user)
 
   if (demoMode()) {
+    const user = getDemoUser()
     return res.json({
-      id: DEMO_USER.id,
-      name: DEMO_USER.name,
-      email: DEMO_USER.email,
-      program: DEMO_USER.program,
-      studentId: DEMO_USER.studentId,
-      semester: DEMO_USER.semester,
-      avatar: DEMO_USER.avatar,
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      role: user.role,
+      program: user.program,
+      studentId: user.studentId,
+      semester: user.semester,
+      avatar: user.avatar,
     })
   }
 
@@ -124,6 +139,7 @@ export const getProfile = async (req, res) => {
     id: req.user._id,
     name: req.user.name,
     email: req.user.email,
+    role: req.user.role || "student",
     program: req.user.program,
     studentId: req.user.studentId,
     semester: req.user.semester,

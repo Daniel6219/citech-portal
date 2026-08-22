@@ -5,6 +5,9 @@ import {
   calculateAttendanceRate,
   formatDueDate,
   formatRelativeTime,
+  normalizeSchedule,
+  formatTime12h,
+  dayName,
 } from "../utils/formatters.js"
 import { demoMode, DEMO_DASHBOARD } from "../utils/demo.js"
 
@@ -31,17 +34,28 @@ export const getDashboard = async (req, res) => {
       (assignment) => assignment.status !== "submitted"
     )
 
-    const today = new Date().getDay()
+    const todayName = dayName(new Date().getDay())
     const upcomingClasses = courses
-      .filter((course) => course.schedule?.time && course.schedule.dayOfWeek === today)
-      .sort((a, b) => a.schedule.time.localeCompare(b.schedule.time))
-      .map((course) => ({
+      .map((course) => {
+        const slot = normalizeSchedule(course.schedule)[0] || {}
+        const legacy = course.schedule || {}
+        return {
+          course,
+          slot,
+          legacy,
+        }
+      })
+      .filter(({ slot }) => slot.day === todayName && (slot.startTime || legacy.time))
+      .sort((a, b) =>
+        (a.slot.startTime || a.legacy.time).localeCompare(b.slot.startTime || b.legacy.time)
+      )
+      .map(({ course, slot, legacy }) => ({
         id: course._id,
-        subject: course.name,
-        instructor: course.instructor,
-        time: course.schedule.time,
-        room: course.schedule.room,
-        type: course.schedule.type,
+        subject: course.title || course.name,
+        instructor: course.lecturer?.name || course.instructor,
+        time: formatTime12h(slot.startTime) || legacy.time,
+        room: course.venue || slot.venue || legacy.room || "",
+        type: legacy.type || "lecture",
       }))
 
     const recentAssignments = assignments.slice(0, 4).map((assignment) => ({

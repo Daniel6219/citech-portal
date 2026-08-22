@@ -1,40 +1,9 @@
-import express from "express"
-import cors from "cors"
 import mongoose from "mongoose"
 import dotenv from "dotenv"
-import authRoutes from "./routes/authRoutes.js"
-import dashboardRoutes from "./routes/dashboardRoutes.js"
-import courseRoutes from "./routes/courseRoutes.js"
-import assignmentRoutes from "./routes/assignmentRoutes.js"
-import attendanceRoutes from "./routes/attendanceRoutes.js"
+import { pathToFileURL } from "node:url"
+import app from "./app.js"
 
 dotenv.config()
-
-const app = express()
-
-app.use(cors())
-app.use(express.json())
-
-console.log("SERVER BOOT: middleware loaded")
-
-app.get("/", (req, res) => {
-  console.log("GET / HIT")
-  res.send("CITech Backend Running")
-})
-
-// ROUTE REGISTRATION
-console.log("SERVER BOOT: registering routes")
-app.use("/api/auth", authRoutes)
-app.use("/api/dashboard", dashboardRoutes)
-app.use("/api/courses", courseRoutes)
-app.use("/api/assignments", assignmentRoutes)
-app.use("/api/attendance", attendanceRoutes)
-
-// 404 fallback for any unknown /api route
-app.use((req, res) => {
-  console.log("ROUTE NOT FOUND:", req.method, req.originalUrl)
-  res.status(404).json({ message: `Route not found: ${req.method} ${req.originalUrl}` })
-})
 
 const PORT = process.env.PORT || 5000
 const MONGO_URI = process.env.MONGO_URI
@@ -67,8 +36,15 @@ async function connectDB() {
   }
 }
 
-connectDB()
+// Only auto-connect and listen when launched directly (not when imported in tests).
+const isMainModule =
+  process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href
 
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT} (mode: ${DEMO_MODE ? "DEMO" : "LIVE"})`)
-})
+if (isMainModule) {
+  connectDB()
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT} (mode: ${DEMO_MODE ? "DEMO" : "LIVE"})`)
+  })
+}
+
+export { app, connectDB }

@@ -1,111 +1,283 @@
+/* ============================================================
+   CITech Student Portal — Global Base Stylesheet
+   Brand palette:
+     Primary  #0A3D62  (deep navy)
+     Secondary#1E90FF  (dodger blue)
+     Accent   #00C853  (green)
+   ============================================================ */
+
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  /* Brand tokens */
+  --citech-primary: #0a3d62;
+  --citech-primary-dark: #072c46;
+  --citech-secondary: #1e90ff;
+  --citech-accent: #00c853;
+  --citech-surface: #ffffff;
+  --citech-bg: #f1f5f9;
+  --citech-text: #334155;
+  --citech-text-muted: #64748b;
+  --citech-border: #e2e8f0;
+  --citech-dark: #0f172a;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+  --dash-radius: 16px;
+  --dash-shadow: 0 1px 3px rgba(15, 23, 42, 0.06),
+    0 4px 16px rgba(15, 23, 42, 0.04);
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  --sans: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
-
-body {
-  margin: 0;
-}
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
+* {
   box-sizing: border-box;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
+html,
+body {
   margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--citech-bg);
+  color: var(--citech-text);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
+#root {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  min-height: 100vh;
+  display: block;
+  box-sizing: border-box;
+}
+
+a {
+  color: var(--citech-secondary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--citech-primary);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+button {
+  font-family: var(--sans);
+  cursor: pointer;
+}
+
+/* ---------- Reusable brand components ---------- */
+
+.citech-btn {
   display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 10px;
+  background: var(--citech-secondary);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  transition: background 0.2s ease, transform 0.1s ease;
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+.citech-btn:hover {
+  background: var(--citech-primary);
+}
+
+.citech-btn--outline {
+  background: transparent;
+  border: 1px solid var(--citech-border);
+  color: var(--citech-primary);
+}
+
+.citech-btn--ghost {
+  background: transparent;
+  color: var(--citech-primary);
+}
+
+.citech-btn--danger {
+  background: #dc2626;
+}
+
+.citech-btn--danger:hover {
+  background: #b91c1c;
+}
+
+.citech-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.badge--pending {
+  background: #fef3c7;
+  color: #b7791f;
+}
+
+.badge--in-progress {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.badge--submitted {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.badge--completed {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.badge--enrolled {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.badge--active {
+  background: #d1fae5;
+  color: #057a55;
+}
+
+.badge--grade {
+  background: #e0e7ff;
+  color: #4338ca;
+}
+
+.progress-track {
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.6s ease;
+}
+
+/* Generic shell for portrait-heavy pages */
+.portal-layout {
+  display: flex;
+  min-height: 100vh;
+  background: var(--citech-bg);
+  text-align: left;
+}
+
+.portal-main {
+  flex: 1;
+  min-width: 0;
+  padding: 28px 32px 40px;
+}
+
+/* ---------- Sidebar (global) ---------- */
+
+.sidebar {
+  width: 250px;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #0a3d62 0%, #072c46 100%);
+  color: #fff;
+  padding: 24px 20px;
+}
+
+.sidebar__brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sidebar__logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #1e90ff;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.sidebar__title {
+  margin: 0;
+  font-size: 16px;
+  color: #fff;
+}
+
+.sidebar__sub {
+  margin: 0;
+  font-size: 11px;
+  color: #9db4d6;
+}
+
+.sidebar__nav {
+  display: flex;
+  flex-direction: column;
+  margin-top: 30px;
+}
+
+.sidebar__link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: #a9bede;
+  font-weight: 600;
+  font-size: 14.5px;
+  margin-bottom: 6px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.sidebar__link--active {
+  background: #1e90ff;
+  color: #fff;
+}
+
+.sidebar__icon {
+  width: 20px;
+  text-align: center;
+}
+
+.sidebar__footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  margin-top: 30px;
+  padding-top: 14px;
+}
+
+.sidebar__logout {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffd7d7;
+  text-align: left;
+  font-weight: 600;
+  cursor: pointer;
 }

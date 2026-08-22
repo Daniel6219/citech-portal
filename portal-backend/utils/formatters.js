@@ -28,3 +28,60 @@ export const calculateAttendanceRate = (records) => {
   const rate = Math.round((presentCount / records.length) * 100)
   return `${rate}%`
 }
+
+export const DAY_NAMES = [
+  "Sunday",
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+]
+
+export const dayName = (dayIndex) => DAY_NAMES[dayIndex] || ""
+
+/** Converts a 24h "HH:MM" time to the "hh:mm AM/PM" display format. */
+export const formatTime12h = (time) => {
+  if (!time) return ""
+  const match = /^([01]?\d|2[0-3]):([0-5]\d)$/.exec(String(time).trim())
+  if (!match) return String(time)
+  let hours = Number(match[1])
+  const minutes = match[2]
+  const meridiem = hours >= 12 ? "PM" : "AM"
+  hours = hours % 12 || 12
+  return `${hours}:${minutes} ${meridiem}`
+}
+
+/**
+ * Normalises the course `schedule` field, which is an array of
+ * { day, startTime, endTime } slots in the new model. Legacy single-object
+ * schedules ({ time, room, type, dayOfWeek }) are converted so the existing
+ * Dashboard keeps working with older data.
+ */
+export const normalizeSchedule = (raw) => {
+  if (Array.isArray(raw)) {
+    return raw
+      .map((slot) => {
+        if (!slot) return null
+        return {
+          day: slot.day || dayName(slot.dayOfWeek) || "",
+          startTime: slot.startTime || slot.time || "",
+          endTime: slot.endTime || "",
+        }
+      })
+      .filter((slot) => slot && slot.day)
+  }
+
+  if (raw && typeof raw === "object" && (raw.time || raw.day)) {
+    return [
+      {
+        day: raw.day || dayName(raw.dayOfWeek) || "",
+        startTime: raw.time || "",
+        endTime: "",
+      },
+    ].filter((slot) => slot.day)
+  }
+
+  return []
+}

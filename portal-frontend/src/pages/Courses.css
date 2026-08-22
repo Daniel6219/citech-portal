@@ -1,0 +1,380 @@
+.courses-grid {
+  margin-top: 8px;
+}
+
+.courses-summary {
+  background: linear-gradient(135deg, #0a3d62 0%, #1e90ff 130%);
+  color: #fff;
+  border-radius: var(--dash-radius);
+  padding: 18px 24px;
+  margin-bottom: 24px;
+}
+
+.courses-summary p {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.courses-summary strong {
+  color: #fff;
+  font-size: 1.125rem;
+}
+
+.courses-grid__cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.course-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--citech-surface);
+  border: 1px solid var(--citech-border);
+  border-radius: var(--dash-radius);
+  padding: 22px;
+  box-shadow: var(--dash-shadow);
+  transition: box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+.course-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(10, 61, 98, 0.1), 0 8px 24px rgba(10, 61, 98, 0.08);
+}
+
+.course-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.course-card__avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  color: #fff;
+}
+
+.course-card__title {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--citech-primary);
+}
+
+.course-card__instructor {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--citech-text-muted);
+}
+
+.course-card__progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8125rem;
+  color: var(--citech-text);
+}
+
+.course-card__action {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--citech-secondary);
+  margin-top: 2px;
+}
+
+@media (max-width: 768px) {
+  .courses-grid__cards {
+    grid-template-columns: 1fr;
+  }
+}
+/* ---------- Courses toolbar & filters ---------- */
+
+.courses-toolbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.courses-toolbar__new {
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.courses-filters {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  flex-wrap: wrap;
+  flex: 1;
+  min-width: 0;
+}
+
+.courses-filters__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.courses-filters__field--search {
+  flex: 1;
+  min-width: 220px;
+}
+
+.courses-filters__field label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--citech-text-muted);
+}
+
+.courses-filters__field input,
+.courses-filters__field select {
+  padding: 10px 14px;
+  border: 1px solid var(--citech-border);
+  border-radius: 10px;
+  background: var(--citech-surface);
+  font-size: 0.9375rem;
+  color: var(--citech-text);
+  min-width: 180px;
+}
+
+.courses-filters__field input:focus,
+.courses-filters__field select:focus {
+  outline: 2px solid var(--citech-secondary);
+  outline-offset: 1px;
+}
+
+.courses-filters__clear {
+  flex-shrink: 0;
+}
+
+.courses-filters__count {
+  margin: 0 0 4px;
+  font-size: 0.875rem;
+  color: var(--citech-text-muted);
+  font-weight: 600;
+}
+
+.courses-summary__detail {
+  margin: 4px 0 0;
+  font-size: 0.875rem;
+  color: #c4d6ee;
+}
+
+/* ---------- Course card extras ---------- */
+
+.course-card__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.8125rem;
+  color: var(--citech-text-muted);
+}
+
+.badge--closed {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.badge--open {
+  background: #d1fae5;
+  color: #057a55;
+}
+
+/* ---------- Empty / error states ---------- */
+
+.courses-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  background: var(--citech-surface);
+  border: 1px dashed var(--citech-border);
+  border-radius: var(--dash-radius);
+  padding: 64px 24px;
+  margin-top: 8px;
+}
+
+.courses-state__icon {
+  font-size: 2.25rem;
+}
+
+.courses-state h2 {
+  margin: 0;
+}
+
+.courses-state p {
+  margin: 0;
+  color: var(--citech-text-muted);
+  max-width: 440px;
+}
+
+.courses-state--error {
+  border-color: #fca5a5;
+  background: #fef2f2;
+}
+
+.courses-state--error h2 {
+  color: #991b1b;
+}
+
+/* ---------- Pagination ---------- */
+
+.courses-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.courses-pagination span {
+  font-size: 0.875rem;
+  color: var(--citech-text-muted);
+  font-weight: 600;
+}
+
+/* ---------- Course form ---------- */
+
+.course-form-wrap {
+  background: var(--citech-surface);
+  border: 1px solid var(--citech-border);
+  border-radius: var(--dash-radius);
+  padding: 28px;
+  box-shadow: var(--dash-shadow);
+  max-width: 860px;
+}
+
+.course-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.course-form__row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.course-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.course-form__field label,
+.course-form__schedule legend {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--citech-text-muted);
+}
+
+.course-form__field input,
+.course-form__field select,
+.course-form__field textarea {
+  padding: 10px 14px;
+  border: 1px solid var(--citech-border);
+  border-radius: 10px;
+  background: var(--citech-surface);
+  font-size: 0.9375rem;
+  color: var(--citech-text);
+  font-family: var(--sans);
+  width: 100%;
+}
+
+.course-form__field input:focus,
+.course-form__field select:focus,
+.course-form__field textarea:focus {
+  outline: 2px solid var(--citech-secondary);
+  outline-offset: 1px;
+}
+
+.course-form__error {
+  color: #dc2626;
+  font-size: 0.8125rem;
+}
+
+.course-form__server-error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+.course-form__schedule {
+  border: 1px solid var(--citech-border);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.course-form__schedule-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.course-form__schedule-row select,
+.course-form__schedule-row input {
+  padding: 8px 12px;
+  border: 1px solid var(--citech-border);
+  border-radius: 8px;
+  font-size: 0.875rem;
+}
+
+.course-form__schedule-sep {
+  font-size: 0.8125rem;
+  color: var(--citech-text-muted);
+}
+
+.course-form__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+@media (max-width: 768px) {
+  .courses-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .courses-filters {
+    align-items: stretch;
+  }
+
+  .courses-filters__field input,
+  .courses-filters__field select {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .course-form-wrap {
+    padding: 18px;
+  }
+
+  .course-form__actions {
+    flex-direction: column-reverse;
+  }
+
+  .course-form__actions .citech-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

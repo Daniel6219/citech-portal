@@ -7,7 +7,9 @@
   "scripts": {
     "dev": "nodemon server.js",
     "start": "node server.js",
-    "seed": "node scripts/seed.js"
+    "seed": "node scripts/seed.js",
+    "test": "node --test",
+    "test:smoke": "node scripts/e2e-smoke.mjs"
   },
   "keywords": [],
   "author": "",
